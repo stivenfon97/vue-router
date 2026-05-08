@@ -46,6 +46,23 @@ const router = createRouter({
       path: '/users/:userId(\\d+)?',
       name: 'users',
       component: () => import('../views/Users.vue'),
+      children: [
+        {
+          path: '',
+          // name: 'user-profile',
+          component: () => import('../views/users/Index.vue'),
+        },
+        {
+          path: 'profile',
+          // name: 'user-profile',
+          component: () => import('../views/users/Profile.vue'),
+        },
+        {
+          path: 'courses',
+          // name: 'user-courses',
+          component: () => import('../views/users/Courses.vue'),
+        }
+      ],
     },
     {
       path: '/:pathMatch(.*)*',
