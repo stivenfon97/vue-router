@@ -31,6 +31,11 @@ const router = createRouter({
       path: '/user/:user/post/:post',
       name: 'user-post',
       component: () => import('../views/UserPost.vue'),
+    },
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'not-found',
+      component: () => import('../views/NotFound.vue'),
     }
   ],
 })
