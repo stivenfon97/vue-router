@@ -33,6 +33,21 @@ const router = createRouter({
       component: () => import('../views/UserPost.vue'),
     },
     {
+      path: '/compras/:orderId(\\d+)',
+      name: 'order',
+      component: () => import('../views/Order.vue'),
+    },
+    {
+      path: '/compras/:productName(\\w+)',
+      name: 'product',
+      component: () => import('../views/Product.vue'),
+    },
+    {
+      path: '/users/:userId(\\d+)?',
+      name: 'users',
+      component: () => import('../views/Users.vue'),
+    },
+    {
       path: '/:pathMatch(.*)*',
       name: 'not-found',
       component: () => import('../views/NotFound.vue'),
